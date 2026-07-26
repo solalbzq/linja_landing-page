@@ -8,6 +8,7 @@ function App() {
   const normalizedPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
   const isPrivacyPage = normalizedPath === '/privacy';
   const isTermsPage = normalizedPath === '/terms-of-use';
+  const isDeleteAccountPage = normalizedPath === '/delete-account';
   const normalizedPublicUrl =
     !process.env.PUBLIC_URL || process.env.PUBLIC_URL === '.'
       ? ''
@@ -15,10 +16,10 @@ function App() {
   const assetPath = (path) => `${normalizedPublicUrl}${path.startsWith('/') ? path : `/${path}`}`;
 
   useEffect(() => {
-    if (isPrivacyPage || isTermsPage) return;
+    if (isPrivacyPage || isTermsPage || isDeleteAccountPage) return;
     const popupSeen = window.localStorage.getItem('linja_insta_popup_seen');
     if (!popupSeen) setShowInstagramPopup(true);
-  }, [isPrivacyPage, isTermsPage]);
+  }, [isPrivacyPage, isTermsPage, isDeleteAccountPage]);
 
   const closeInstagramPopup = () => {
     setShowInstagramPopup(false);
@@ -67,6 +68,7 @@ function App() {
       <a href="/">Accueil</a>
       <a href="/privacy">Politique de confidentialite</a>
       <a href="/terms-of-use">Terms of Use</a>
+      <a href="/delete-account">Supprimer mon compte</a>
     </div>
   );
 
@@ -386,6 +388,78 @@ function App() {
     );
   }
 
+  if (isDeleteAccountPage) {
+    return (
+      <div className="app-shell">
+        <div className="ambient-shape ambient-left" />
+        <div className="ambient-shape ambient-right" />
+
+        <header className="topbar">
+          <a className="brand" href="/">
+            <img src={assetPath('/logo/logo-rounded.png')} alt="Logo Linja" />
+            <span>Linja</span>
+          </a>
+          <nav className="topbar-nav">
+            <a href="/">Retour a l'accueil</a>
+          </nav>
+        </header>
+
+        <main className="privacy-page">
+          <article className="privacy-card">
+            <h1>Supprimer mon compte</h1>
+            <p>
+              Vous pouvez demander la suppression de votre compte <strong>Linja</strong> et de vos donnees
+              personnelles associees a tout moment.
+            </p>
+
+            <section className="privacy-section">
+              <h2>Comment demander la suppression</h2>
+              <p>
+                Envoyez un e-mail a{' '}
+                <a href="mailto:production@flem.tv?subject=Suppression%20de%20mon%20compte%20Linja">
+                  production@flem.tv
+                </a>{' '}
+                depuis l'adresse associee a votre compte, en indiquant votre demande de suppression de compte.
+              </p>
+              <p>
+                Votre demande sera traitee dans les meilleurs delais, et au plus tard sous 30 jours.
+              </p>
+            </section>
+
+            <section className="privacy-section">
+              <h2>Donnees supprimees</h2>
+              <p>Lorsque votre compte est supprime, nous effacons :</p>
+              <ul>
+                <li>vos informations de compte (identifiant, preferences) ;</li>
+                <li>vos favoris et parametres personnalises ;</li>
+                <li>vos donnees de localisation et d'utilisation associees a votre compte.</li>
+              </ul>
+              <p>
+                Certaines donnees peuvent etre conservees plus longtemps si la loi nous y oblige (ex. obligations
+                comptables ou legales), puis sont supprimees ou anonymisees.
+              </p>
+            </section>
+
+            <section className="privacy-section">
+              <h2>Contact</h2>
+              <p>
+                <strong>FLEM</strong>
+                <br />898 Route de Nages, langlade
+                <br />
+                <a href="mailto:production@flem.tv">production@flem.tv</a>
+              </p>
+            </section>
+          </article>
+        </main>
+
+        <footer className="footer">
+          <p>© {new Date().getFullYear()} Linja. Suivi bus TanGo en temps reel.</p>
+          {legalLinks}
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <div className="ambient-shape ambient-left" />
@@ -532,6 +606,7 @@ function App() {
         <div className="footer-links">
           <a href="/privacy">Politique de confidentialite</a>
           <a href="/terms-of-use">Terms of Use</a>
+          <a href="/delete-account">Supprimer mon compte</a>
         </div>
       </footer>
 
